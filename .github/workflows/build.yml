@@ -1,0 +1,27 @@
+name: Build from Catbox
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download archive
+        run: |
+          curl -L "https://files.catbox.moe/6uj8i7.zip" -o archive.zip
+          ls -lh archive.zip
+
+      - name: Extract archive
+        run: |
+          mkdir -p src_work
+          unzip -q archive.zip -d src_work
+          ls -la src_work
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-result
+          path: src_work/**
+          retention-days: 7
